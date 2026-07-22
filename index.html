@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rimbo & Kaum — Suku Anak Dalam</title>
+<style>
+  :root{
+    --font-display: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Iowan Old Style', serif;
+    --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Monaco, monospace;
+    --bg: #F1E7D0;
+    --bg-alt: #E8DABA;
+    --ink: #241F17;
+    --ink-soft: #5B5343;
+    --forest: #2C4736;
+    --forest-deep: #1D3327;
+    --forest-light: #557a5f;
+    --leaf: #5F7A56;
+    --rust: #B15A28;
+    --rust-deep: #8F441C;
+    --gold: #C4972E;
+    --card: #FBF5E6;
+    --card-border: #D9C69C;
+    --line: #C9B486;
+    --good: #3E6B4A;
+    --bad: #A23B2E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 0 80px;
+  }
+  ::selection{ background: var(--gold); color: #fff; }
+
+  /* Texture band */
+  .weave{
+    height: 10px;
+    background-image: repeating-linear-gradient(115deg, var(--rust) 0 8px, var(--gold) 8px 16px, var(--forest) 16px 24px);
+    opacity: .85;
+  }
+
+  /* HERO */
+  .hero{
+    position: relative;
+    padding: 56px 32px 40px;
+    background: radial-gradient(120% 160% at 15% 0%, #f8efd9 0%, var(--bg) 55%);
+    border-bottom: 1px solid var(--line);
+    overflow:hidden;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--rust-deep);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:22px; height:1px;
+    background:var(--rust-deep);
+    display:inline-block;
+  }
+  h1.title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size: clamp(34px, 6vw, 56px);
+    line-height: 1.03;
+    margin: 14px 0 6px;
+    color: var(--forest-deep);
+    letter-spacing:-0.01em;
+  }
+  h1.title em{
+    font-style: italic;
+    font-weight:500;
+    color: var(--rust);
+  }
+  .hero p.lead{
+    max-width: 560px;
+    font-size: 16.5px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+  .hero-svg{
+    position:absolute;
+    right: -40px; top: 10px;
+    width: 300px; opacity:.9;
+  }
+
+  /* NAV */
+  .tabs{
+    position: sticky; top:0; z-index: 50;
+    display:flex;
+    background: var(--forest-deep);
+    padding: 0 16px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab-btn{
+    font-family:var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing:.04em;
+    color: #C9BE9F;
+    background: transparent;
+    border:none;
+    padding: 15px 18px;
+    cursor:pointer;
+    white-space:nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .tab-btn .num{ color: var(--gold); margin-right:6px; }
+  .tab-btn:hover{ color:#fff; }
+  .tab-btn.active{
+    color:#fff;
+    border-bottom-color: var(--rust);
+  }
+
+  section.panel{ display:none; padding: 42px 32px 10px; animation: fade .35s ease; }
+  section.panel.active{ display:block; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  h2.sect-title{
+    font-family:var(--font-display);
+    font-size: clamp(26px, 4vw, 34px);
+    color: var(--forest-deep);
+    margin: 0 0 6px;
+    font-weight:700;
+  }
+  .sect-sub{
+    color: var(--ink-soft);
+    font-size:15px;
+    max-width: 620px;
+    margin-bottom: 30px;
+  }
+
+  /* CARD */
+  .card{
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 4px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    position:relative;
+  }
+  .card h3{
+    font-family:var(--font-display);
+    font-size: 19px;
+    margin: 0 0 8px;
+    color: var(--forest);
+    font-weight:600;
+  }
+  .card p{ margin: 0; font-size: 14.8px; color: var(--ink); }
+  .tag{
+    display:inline-block;
+    font-family:var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color: var(--rust-deep);
+    background: #F3E1CB;
+    border:1px solid #E6C8A5;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-bottom: 10px;
+  }
+
+  /* Timeline (konflik) */
+  .timeline{ border-left: 2px solid var(--line); margin-left: 8px; padding-left: 26px; }
+  .tl-item{ position:relative; padding-bottom: 26px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:'';
+    position:absolute; left:-33px; top:4px;
+    width:12px;height:12px; border-radius:50%;
+    background: var(--rust); border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--rust);
+  }
+  .tl-year{
+    font-family:var(--font-mono);
+    font-size:12.5px; color: var(--rust-deep); font-weight:600;
+  }
+  .tl-item h4{ margin: 4px 0 4px; font-family:var(--font-display); font-size:17px; color:var(--forest-deep); }
+  .tl-item p{ margin:0; font-size:14.5px; color: var(--ink-soft); }
+
+  .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+  @media (max-width: 680px){ .grid2{ grid-template-columns: 1fr; } .hero-svg{display:none;} }
+
+  /* Cycle diagram */
+  .cycle-wrap{ display:flex; justify-content:center; margin: 10px 0 34px; }
+  .cycle-caption{ text-align:center; font-size:13px; color:var(--ink-soft); margin-top:-14px; font-family:var(--font-mono); }
+
+  .step-row{ display:flex; flex-wrap:wrap; gap: 10px; margin-bottom: 30px; }
+  .step{
+    flex:1 1 100px;
+    background: var(--forest-deep);
+    color:#F1E7D0;
+    padding: 14px 12px;
+    border-radius:4px;
+    text-align:center;
+    position:relative;
+  }
+  .step .idx{ font-family:var(--font-mono); font-size:11px; color: var(--gold); display:block; margin-bottom:4px; }
+  .step b{ font-family:var(--font-display); font-size:14.5px; display:block; }
+  .step span.desc{ font-size:11.5px; color:#C9BE9F; display:block; margin-top:3px; }
+  .step-arrow{ align-self:center; color: var(--rust); font-size:18px; }
+  @media (max-width: 680px){ .step-arrow{ display:none; } }
+
+  .value-grid{ display:grid; grid-template-columns: repeat(3,1fr); gap:14px; }
+  @media (max-width: 780px){ .value-grid{ grid-template-columns: repeat(2,1fr);} }
+  @media (max-width: 500px){ .value-grid{ grid-template-columns: 1fr;} }
+  .value-card{
+    border:1px solid var(--card-border);
+    background: var(--card);
+    border-radius:4px;
+    padding:18px;
+  }
+  .value-card .n{
+    font-family:var(--font-display); font-style:italic; font-size: 26px; color: var(--gold); display:block;
+  }
+  .value-card h4{ font-family:var(--font-display); margin:4px 0 6px; color:var(--forest-deep); font-size:16.5px; }
+  .value-card p{ margin:0; font-size:13.5px; color:var(--ink-soft); }
+
+  /* QUIZ */
+  .quiz-shell{
+    background: var(--forest-deep);
+    color:#F1E7D0;
+    border-radius:6px;
+    padding: 28px 26px 30px;
+  }
+  .quiz-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom: 18px; flex-wrap:wrap; gap:10px;}
+  .quiz-progress{ font-family:var(--font-mono); font-size:12.5px; color:var(--gold); }
+  .quiz-score{ font-family:var(--font-mono); font-size:12.5px; color:#C9BE9F; }
+  .bar{ height:4px; background: rgba(255,255,255,.12); border-radius:2px; overflow:hidden; margin-bottom: 24px;}
+  .bar-fill{ height:100%; background: var(--rust); width:0%; transition: width .3s ease; }
+  .q-tag{
+    font-family:var(--font-mono); font-size:10.5px; text-transform:uppercase; letter-spacing:.08em;
+    color: var(--gold); border:1px solid rgba(196,151,46,.5); padding:3px 8px; border-radius:3px; display:inline-block; margin-bottom:12px;
+  }
+  .q-text{ font-family:var(--font-display); font-size: 21px; margin: 0 0 20px; line-height:1.3; }
+  .opts{ display:flex; flex-direction:column; gap:10px; }
+  .opt{
+    text-align:left;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.18);
+    color:#F1E7D0;
+    padding: 13px 16px;
+    border-radius:4px;
+    font-family:var(--font-body);
+    font-size:14.5px;
+    cursor:pointer;
+    transition: all .15s ease;
+  }
+  .opt:hover:not(.locked){ background: rgba(255,255,255,.09); border-color: var(--gold); }
+  .opt.correct{ background: rgba(62,107,74,.35); border-color: var(--good); }
+  .opt.wrong{ background: rgba(162,59,46,.35); border-color: var(--bad); }
+  .opt.locked{ cursor:default; }
+  .explain{
+    margin-top: 16px; font-size: 13.5px; color:#DCD2B4;
+    background: rgba(255,255,255,.05); border-left:3px solid var(--gold); padding: 12px 14px; border-radius:3px;
+    display:none;
+  }
+  .explain.show{ display:block; }
+  .quiz-actions{ margin-top: 22px; display:flex; justify-content:flex-end; }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:12.5px; letter-spacing:.04em; text-transform:uppercase;
+    background: var(--rust); color:#fff; border:none; padding: 11px 20px; border-radius:3px; cursor:pointer;
+    opacity:0; pointer-events:none; transition: opacity .2s ease, background .2s ease;
+  }
+  .btn:hover{ background: var(--rust-deep); }
+  .btn.show{ opacity:1; pointer-events:auto; }
+
+  .result{ text-align:center; padding: 20px 10px; }
+  .result .big{ font-family:var(--font-display); font-size: 54px; color: var(--gold); }
+  .result p.msg{ font-size:15px; color:#DCD2B4; max-width:440px; margin:10px auto 22px; }
+  .btn.secondary{ background: transparent; border:1px solid var(--gold); color: var(--gold); opacity:1; pointer-events:auto; }
+  .btn.secondary:hover{ background: rgba(196,151,46,.12); }
+
+  .footer-note{
+    padding: 30px 32px 10px; font-size:12.5px; color: var(--ink-soft); font-family:var(--font-mono);
+    border-top: 1px solid var(--line); margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="hero">
+    <div class="eyebrow">Media Pembelajaran Interaktif</div>
+    <h1 class="title">Rimbo & Kaum:<br><em>Suku Anak Dalam</em></h1>
+    <p class="lead">Menjelajahi antropologi sosial dan antropologi budaya Suku Anak Dalam (Orang Rimba) di Provinsi Jambi — dari relasi sosial dan konflik atas hutan, hingga adat berladang dan nilai kearifan lokal yang mereka wariskan turun-temurun.</p>
+  </div>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="beranda"><span class="num">00</span>Beranda</button>
+    <button class="tab-btn" data-tab="sosial"><span class="num">01</span>Antropologi Sosial</button>
+    <button class="tab-btn" data-tab="budaya"><span class="num">02</span>Antropologi Budaya</button>
+    <button class="tab-btn" data-tab="kuis"><span class="num">03</span>Kuis Interaktif</button>
+  </nav>
+
+  <!-- BERANDA -->
+  <section class="panel active" id="beranda">
+    <h2 class="sect-title">Mengenal Orang Rimba</h2>
+    <p class="sect-sub">Suku Anak Dalam, atau yang menyebut diri mereka sendiri sebagai Orang Rimba, adalah komunitas asli yang telah mendiami hutan Provinsi Jambi selama ratusan tahun. Bagi mereka, hutan bukan sekadar tempat tinggal — melainkan sumber kehidupan, identitas, dan kepercayaan.</p>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="tag">Antropologi Sosial</div>
+        <h3>Relasi & Konflik Sosial</h3>
+        <p>Bagaimana Orang Rimba berelasi dengan negara, perusahaan, dan warga desa di sekitar hutan Bukit Dua Belas — serta konflik yang muncul akibat perebutan sumber daya hutan.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Antropologi Budaya</div>
+        <h3>Adat Berladang</h3>
+        <p>Sistem perladangan tradisional Orang Rimba, lengkap dengan tahapan kerja dan nilai-nilai kearifan lokal yang menjaga keseimbangan antara manusia dan alam.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:6px;">
+      <h3>Cara Menggunakan Media Ini</h3>
+      <p>Buka tab <b>Antropologi Sosial</b> dan <b>Antropologi Budaya</b> untuk mempelajari materi, lalu uji pemahamanmu di tab <b>Kuis Interaktif</b>. Setiap jawaban akan langsung diberi penjelasan.</p>
+    </div>
+  </section>
+
+  <!-- ANTROPOLOGI SOSIAL -->
+  <section class="panel" id="sosial">
+    <h2 class="sect-title">Antropologi Sosial: Relasi & Konflik</h2>
+    <p class="sect-sub">Diadaptasi dari kajian Wandi (2019), "Konflik Sosial Suku Anak Dalam (Orang Rimba) di Provinsi Jambi". Bagian ini membahas bagaimana perubahan tata kelola hutan memicu benturan kepentingan antar kelompok sosial.</p>
+
+    <div class="grid2" style="margin-bottom:24px;">
+      <div class="card">
+        <h3>Siapa yang Berelasi?</h3>
+        <p>Empat pihak utama saling bersinggungan atas ruang hutan yang sama: <b>negara</b> (kebijakan & perizinan), <b>perusahaan</b> (HPH, sawit, hutan tanaman industri), <b>warga desa sekitar</b> (illegal logging & klaim batas marga), dan <b>Orang Rimba</b> sendiri yang telah lama mendiami kawasan tersebut.</p>
+      </div>
+      <div class="card">
+        <h3>Akar Masalah</h3>
+        <p>Sejak tahun 1970, izin HPH dan alih fungsi hutan mengubah 2,3 juta hektar wilayah jelajah Orang Rimba menjadi perkebunan dan kawasan industri, mendesak ruang hidup dan sumber pangan mereka.</p>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-display); color:var(--forest-deep); font-size:19px; margin-bottom:16px;">Jejak Konflik Sumber Daya Hutan</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">1970 →</div>
+        <h4>Era Izin HPH</h4>
+        <p>Kebijakan HPH membuka akses eksploitasi hutan, mendorong warga beralih dari bertani ke illegal logging ("bebalok") karena dianggap lebih menguntungkan.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">1997</div>
+        <h4>Bentrok Desa Sei Ruan Ulu</h4>
+        <p>Sengketa penebangan hutan memicu bentrok fisik antara warga desa dan kelompok Temenggung Kecik, menewaskan dua orang Orang Rimba.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2007</div>
+        <h4>Orang Rimba vs BKSDA Jambi</h4>
+        <p>Penolakan terhadap Rencana Pengelolaan Taman Nasional Bukit Duabelas (RPTNBD) karena sistem zonasi dianggap membatasi ruang gerak mengembara mereka.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2008</div>
+        <h4>Konflik Antar Kelompok Rimba</h4>
+        <p>Bentrok internal antara kelompok Temenggung Jelitai dan Temenggung Majid memperlihatkan bahwa persaingan akses sumber daya juga terjadi di dalam komunitas sendiri.</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:26px;">
+      <h3>Dampak Sosial</h3>
+      <p>Konflik berkepanjangan melemahkan hukum adat, memutus hubungan sosial (perjenangan) antara Orang Rimba dan warga desa, mempercepat kerusakan hutan, serta membuat banyak Orang Rimba kehilangan identitas budaya dan berbaur menjadi masyarakat umum.</p>
+    </div>
+  </section>
+
+  <!-- ANTROPOLOGI BUDAYA -->
+  <section class="panel" id="budaya">
+    <h2 class="sect-title">Antropologi Budaya: Adat Berladang</h2>
+    <p class="sect-sub">Diadaptasi dari kajian Sinaga & Rustaman (2015), "Nilai-Nilai Kearifan Lokal Suku Anak Dalam terhadap Perladangan di Hutan Taman Nasional Bukit Duabelas". Bagian ini membahas tahapan kerja dan makna di balik tradisi berladang Orang Rimba.</p>
+
+    <h3 style="font-family:var(--font-display); color:var(--forest-deep); font-size:19px; margin-bottom:14px;">Tahapan Perladangan</h3>
+    <div class="step-row">
+      <div class="step"><span class="idx">01</span><b>Mancah</b><span class="desc">Menebas semak & perdu</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="idx">02</span><b>Matiko Ukor</b><span class="desc">Mematikan akar, ±1 bulan</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="idx">03</span><b>Nobong</b><span class="desc">Menebang yang mengering</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="idx">04</span><b>Bekor</b><span class="desc">Membakar sisa tebangan</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="idx">05</span><b>Menugal</b><span class="desc">Melubangi tanah, tanam benih</span></div>
+      <div class="step-arrow">→</div>
+      <div class="step"><span class="idx">06</span><b>Manen</b><span class="desc">Panen, makan bersama & ritual</span></div>
+    </div>
+
+    <h3 style="font-family:var(--font-display); color:var(--forest-deep); font-size:19px; margin-bottom:6px;">Siklus Lahan: Dari Rimba, Kembali ke Rimba</h3>
+    <p class="sect-sub" style="margin-bottom:8px;">Orang Rimba tidak pernah menghabiskan hutan — lahan yang ditinggalkan berputar melalui beberapa fase hingga menjadi hutan kembali.</p>
+    <div class="cycle-wrap">
+      <svg id="cycleSvg" width="520" height="480" viewBox="0 0 520 480" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <p class="cycle-caption">rimbo → ladang → sesap → belukor → benuaron → rimbo (siklus berulang)</p>
+
+    <h3 style="font-family:var(--font-display); color:var(--forest-deep); font-size:19px; margin-bottom:14px;">Lima Nilai Kearifan Lokal</h3>
+    <div class="value-grid">
+      <div class="value-card"><span class="n">01</span><h4>Keselarasan</h4><p>Memilih waktu, lokasi, dan kondisi tanah yang sesuai dengan siklus alam sebelum membuka ladang.</p></div>
+      <div class="value-card"><span class="n">02</span><h4>Keseimbangan</h4><p>Menanam lebih dari satu jenis tanaman (tumpang sari) agar tanah tetap subur dan tahan hama.</p></div>
+      <div class="value-card"><span class="n">03</span><h4>Pelestarian Lingkungan</h4><p>Sisa pembakaran dicampur ke tanah sebagai pupuk alami, menggantikan pupuk kimia.</p></div>
+      <div class="value-card"><span class="n">04</span><h4>Kesinambungan</h4><p>Rotasi lahan dari rimba ke ladang dan kembali ke rimba menjaga hutan tetap lestari lintas generasi.</p></div>
+      <div class="value-card"><span class="n">05</span><h4>Gotong Royong</h4><p>Hampir seluruh aktivitas berladang dikerjakan bersama oleh laki-laki dan perempuan.</p></div>
+      <div class="value-card" style="background:var(--forest-deep); border-color:var(--forest-deep);">
+        <span class="n" style="color:var(--gold);">✦</span>
+        <h4 style="color:#F1E7D0;">Sumber Belajar Biologi</h4>
+        <p style="color:#C9BE9F;">Nilai-nilai ini relevan diajarkan dalam kompetensi pemanfaatan & pelestarian lingkungan hidup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KUIS -->
+  <section class="panel" id="kuis">
+    <h2 class="sect-title">Uji Pemahamanmu</h2>
+    <p class="sect-sub">10 soal pilihan ganda mencakup antropologi sosial (relasi & konflik) dan antropologi budaya (adat berladang) Suku Anak Dalam. Jawaban akan langsung diberi penjelasan.</p>
+
+    <div class="quiz-shell">
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <div class="weave"></div>
+  <div class="footer-note">Sumber materi — Wandi (2019), SIMULACRA Vol.2 No.2 · Sinaga & Rustaman (2015), Semnas XII Pendidikan Biologi FKIP UNS · Disusun sebagai media pembelajaran antropologi sosial-budaya.</div>
+</div>
+
+<script>
+// ---------- TAB NAV ----------
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+tabs.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    tabs.forEach(b=>b.classList.remove('active'));
+    panels.forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+// ---------- CYCLE DIAGRAM ----------
+(function drawCycle(){
+  const svg = document.getElementById('cycleSvg');
+  const ns = "http://www.w3.org/2000/svg";
+  const cx = 260, cy = 240, r = 175;
+  const nodeR = 44;
+  const stages = [
+    {label:"Rimbo", sub:"hutan", color:"#2C4736"},
+    {label:"Ladang", sub:"dibuka & ditanami", color:"#B15A28"},
+    {label:"Sesap", sub:"ditinggal, masih berbuah", color:"#C4972E"},
+    {label:"Belukor", sub:"semak berkayu", color:"#7A6A2E"},
+    {label:"Benuaron", sub:"kebun buah & kayu", color:"#5F7A56"},
+  ];
+  const n = stages.length;
+
+  // circular arrow path
+  const arrow = document.createElementNS(ns,"path");
+  arrow.setAttribute("d", describeArc(cx,cy,r,4,356));
+  arrow.setAttribute("fill","none");
+  arrow.setAttribute("stroke","#C9B486");
+  arrow.setAttribute("stroke-width","1.5");
+  arrow.setAttribute("stroke-dasharray","4 6");
+  svg.appendChild(arrow);
+
+  stages.forEach((s,i)=>{
+    const angle = (-90 + (360/n)*i) * Math.PI/180;
+    const x = cx + r*Math.cos(angle);
+    const y = cy + r*Math.sin(angle);
+
+    const g = document.createElementNS(ns,"g");
+
+    const circle = document.createElementNS(ns,"circle");
+    circle.setAttribute("cx",x); circle.setAttribute("cy",y); circle.setAttribute("r",nodeR);
+    circle.setAttribute("fill", s.color);
+    g.appendChild(circle);
+
+    const t1 = document.createElementNS(ns,"text");
+    t1.setAttribute("x",x); t1.setAttribute("y",y-3);
+    t1.setAttribute("text-anchor","middle");
+    t1.setAttribute("font-family","var(--font-display)");
+    t1.setAttribute("font-weight","600");
+    t1.setAttribute("font-size","14");
+    t1.setAttribute("fill","#F1E7D0");
+    t1.textContent = s.label;
+    g.appendChild(t1);
+
+    const words = s.sub.split(' ');
+    const lines = words.length > 2 ? [words.slice(0,2).join(' '), words.slice(2).join(' ')] : [s.sub];
+    lines.forEach((line, li)=>{
+      const t2 = document.createElementNS(ns,"text");
+      t2.setAttribute("x",x); t2.setAttribute("y", y + 12 + li*10);
+      t2.setAttribute("text-anchor","middle");
+      t2.setAttribute("font-family","var(--font-body)");
+      t2.setAttribute("font-size","8.5");
+      t2.setAttribute("fill","#E6DAB8");
+      t2.textContent = line;
+      g.appendChild(t2);
+    });
+
+    svg.appendChild(g);
+  });
+
+  // center label
+  const ct = document.createElementNS(ns,"text");
+  ct.setAttribute("x",cx); ct.setAttribute("y",cy-4);
+  ct.setAttribute("text-anchor","middle");
+  ct.setAttribute("font-family","var(--font-mono)");
+  ct.setAttribute("font-size","11");
+  ct.setAttribute("fill","#8F441C");
+  ct.textContent = "SIKLUS";
+  svg.appendChild(ct);
+  const ct2 = document.createElementNS(ns,"text");
+  ct2.setAttribute("x",cx); ct2.setAttribute("y",cy+12);
+  ct2.setAttribute("text-anchor","middle");
+  ct2.setAttribute("font-family","var(--font-mono)");
+  ct2.setAttribute("font-size","11");
+  ct2.setAttribute("fill","#8F441C");
+  ct2.textContent = "LADANG";
+  svg.appendChild(ct2);
+
+  function describeArc(cx,cy,r,startDeg,endDeg){
+    const start = polar(cx,cy,r,endDeg);
+    const end = polar(cx,cy,r,startDeg);
+    const largeArc = endDeg - startDeg <= 180 ? "0" : "1";
+    return `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y}`;
+  }
+  function polar(cx,cy,r,deg){
+    const rad = (deg-90)*Math.PI/180;
+    return { x: cx + r*Math.cos(rad), y: cy + r*Math.sin(rad) };
+  }
+})();
+
+// ---------- QUIZ ----------
+const questions = [
+  {
+    tag: "Antropologi Sosial",
+    q: "Sebutan apa yang dianggap kasar oleh Orang Rimba karena diasosiasikan dengan keterbelakangan?",
+    opts: ["Suku Kubu / Orang Kubu", "Suku Anak Dalam", "Orang Rimba", "Temenggung"],
+    correct: 0,
+    explain: "Orang Rimba tidak suka disebut 'Kubu' karena dianggap merendahkan, meski makna aslinya adalah 'bertahan hidup di hutan'."
+  },
+  {
+    tag: "Antropologi Sosial",
+    q: "Sejak tahun berapa sumber daya hutan Bukit Dua Belas mulai menjadi arena rebutan konflik?",
+    opts: ["1945", "1970", "1990", "2008"],
+    correct: 1,
+    explain: "Sejak 1970, izin HPH pada perusahaan mendorong konflik horizontal maupun vertikal atas sumber daya hutan."
+  },
+  {
+    tag: "Antropologi Sosial",
+    q: "Apa penyebab utama warga desa beralih dari bertani ke illegal logging pada era HPH?",
+    opts: ["Perintah pemerintah", "Dianggap lebih menjanjikan secara ekonomi", "Tanah pertanian habis", "Diwajibkan oleh perusahaan"],
+    correct: 1,
+    explain: "Warga desa menganggap illegal logging ('zaman kayu') sebagai zaman kemakmuran karena lebih menguntungkan dibanding bertani."
+  },
+  {
+    tag: "Antropologi Sosial",
+    q: "Bentrok fisik antara warga Desa Sei Ruan Ulu dan Orang Rimba pada 1997 menewaskan berapa orang Orang Rimba?",
+    opts: ["Satu orang", "Dua orang", "Empat orang", "Tidak ada korban jiwa"],
+    correct: 1,
+    explain: "Bentrok tersebut menewaskan dua orang Orang Rimba dari kelompok Temenggung Kecik."
+  },
+  {
+    tag: "Antropologi Sosial",
+    q: "Apa dampak jangka panjang dari rangkaian konflik terhadap identitas Orang Rimba?",
+    opts: [
+      "Identitas budaya makin kuat",
+      "Sebagian merasa kehilangan identitas dan berbaur dengan masyarakat umum",
+      "Semua kembali menetap di hutan",
+      "Hukum adat semakin ditaati"
+    ],
+    correct: 1,
+    explain: "Banyak Orang Rimba merasa terpojok dan kehilangan identitas, melakukan transaksi jual beli layaknya masyarakat biasa."
+  },
+  {
+    tag: "Antropologi Budaya",
+    q: "Apa nama tahap awal dalam perladangan Orang Rimba, yaitu menebas tanaman perdu dan belukar?",
+    opts: ["Bekor", "Manen", "Mancah", "Menugal"],
+    correct: 2,
+    explain: "Mancah adalah kegiatan awal menebas perdu, belukar, dan akar tanaman lain menggunakan parang."
+  },
+  {
+    tag: "Antropologi Budaya",
+    q: "Setelah lahan ditinggalkan (melangun) dan berubah menjadi sesap, tahap berikutnya sebelum menjadi benuaron adalah...",
+    opts: ["Rimbo", "Belukor", "Ladang baru", "Nobong"],
+    correct: 1,
+    explain: "Urutan siklus lahan: ladang → sesap → belukor → benuaron → kembali menjadi rimbo (hutan)."
+  },
+  {
+    tag: "Antropologi Budaya",
+    q: "Aktivitas 'Bekor' dalam tahapan berladang berarti...",
+    opts: ["Menanam benih", "Membakar sisa tebangan", "Memanen hasil", "Menyiangi gulma"],
+    correct: 1,
+    explain: "Bekor adalah aktivitas pembakaran akar, tanaman perdu, belukar, dan pohon setelah proses pengeringan dan penebangan."
+  },
+  {
+    tag: "Antropologi Budaya",
+    q: "Nilai kearifan lokal apa yang tercermin saat sisa pembakaran dicampurkan ke tanah sebagai pengganti pupuk kimia?",
+    opts: ["Nilai Keselarasan", "Nilai Gotong Royong", "Nilai Pelestarian Lingkungan", "Nilai Kesinambungan"],
+    correct: 2,
+    explain: "Mencampur sisa bakaran ke tanah bertujuan menjaga unsur hara tanpa pupuk kimia — mencerminkan nilai pelestarian lingkungan."
+  },
+  {
+    tag: "Antropologi Budaya",
+    q: "Menanam ubi kayu bersama kacang panjang sebagai tanaman tumpang sari mencerminkan nilai...",
+    opts: ["Keindahan", "Keseimbangan", "Interaksi", "Kesinambungan"],
+    correct: 1,
+    explain: "Kombinasi tanaman berakar dalam dan dangkal menciptakan stabilitas biologis — inilah nilai keseimbangan."
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const quizBody = document.getElementById('quizBody');
+
+function renderQuestion(){
+  answered = false;
+  const item = questions[current];
+  quizBody.innerHTML = `
+    <div class="quiz-top">
+      <span class="quiz-progress">SOAL ${current+1} / ${questions.length}</span>
+      <span class="quiz-score">SKOR: ${score}</span>
+    </div>
+    <div class="bar"><div class="bar-fill" style="width:${(current/questions.length)*100}%"></div></div>
+    <div class="q-tag">${item.tag}</div>
+    <div class="q-text">${item.q}</div>
+    <div class="opts" id="optsWrap"></div>
+    <div class="explain" id="explainBox"></div>
+    <div class="quiz-actions"><button class="btn" id="nextBtn">Lanjut →</button></div>
+  `;
+  const wrap = document.getElementById('optsWrap');
+  item.opts.forEach((opt, idx)=>{
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = opt;
+    b.addEventListener('click', ()=> selectAnswer(idx));
+    wrap.appendChild(b);
+  });
+}
+
+function selectAnswer(idx){
+  if(answered) return;
+  answered = true;
+  const item = questions[current];
+  const opts = document.querySelectorAll('#optsWrap .opt');
+  opts.forEach((el,i)=>{
+    el.classList.add('locked');
+    if(i === item.correct) el.classList.add('correct');
+    else if(i === idx) el.classList.add('wrong');
+  });
+  if(idx === item.correct) score++;
+  document.querySelector('.quiz-score').textContent = `SKOR: ${score}`;
+  const eb = document.getElementById('explainBox');
+  eb.textContent = item.explain;
+  eb.classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+document.addEventListener('click', (e)=>{
+  if(e.target && e.target.id === 'nextBtn'){
+    if(current < questions.length - 1){
+      current++;
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  }
+  if(e.target && e.target.id === 'restartBtn'){
+    current = 0; score = 0;
+    renderQuestion();
+  }
+});
+
+function renderResult(){
+  const pct = Math.round((score/questions.length)*100);
+  let msg;
+  if(pct >= 80) msg = "Luar biasa! Pemahamanmu tentang antropologi sosial-budaya Suku Anak Dalam sangat baik.";
+  else if(pct >= 50) msg = "Cukup baik. Coba tinjau kembali bagian yang masih membingungkan di materi Sosial atau Budaya.";
+  else msg = "Yuk pelajari lagi materi di tab Antropologi Sosial dan Antropologi Budaya, lalu coba ulang kuisnya.";
+
+  quizBody.innerHTML = `
+    <div class="result">
+      <div class="big">${score}/${questions.length}</div>
+      <p class="msg">${msg}</p>
+      <button class="btn secondary" id="restartBtn">Ulangi Kuis</button>
+    </div>
+  `;
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
